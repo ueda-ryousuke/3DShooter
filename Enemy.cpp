@@ -21,6 +21,7 @@ bool Enemy::Update(const Vector3& playerPosition) {
 		return false;
 	}
 
+
 	float dx = playerPosition.x - worldTransform_.translation_.x;
 	float dz = playerPosition.z - worldTransform_.translation_.z;
 	float len = std::sqrtf(dx * dx + dz * dz);
