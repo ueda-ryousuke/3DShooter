@@ -5,8 +5,11 @@
 class Bullet {
 public:
 	void Initialize(KamataEngine::Model* model, float scale);
-	void Fire(const KamataEngine::Vector3& position, float vx, float vz, int life);
+	// pierce: 敵に当たっても消えずに貫通できる回数(0なら最初の命中で消える)
+	void Fire(const KamataEngine::Vector3& position, float vx, float vz, int life, int pierce = 0);
 	void Update();
+	// 命中時に呼ぶ。弾が消えたら true（貫通が残っていれば false で飛び続ける）
+	bool OnHit();
 	void Draw(const KamataEngine::Camera& camera);
 
 	bool IsActive() const { return active_; }
@@ -19,5 +22,6 @@ private:
 	float vx_ = 0.0f;
 	float vz_ = 0.0f;
 	int life_ = 0;
+	int pierce_ = 0; // 残り貫通回数
 	bool active_ = false;
 };

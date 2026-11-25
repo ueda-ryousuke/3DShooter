@@ -10,12 +10,22 @@ void Bullet::Initialize(Model* model, float scale) {
 	active_ = false;
 }
 
-void Bullet::Fire(const Vector3& position, float vx, float vz, int life) {
+void Bullet::Fire(const Vector3& position, float vx, float vz, int life, int pierce) {
 	worldTransform_.translation_ = position;
 	vx_ = vx;
 	vz_ = vz;
 	life_ = life;
+	pierce_ = pierce;
 	active_ = true;
+}
+
+bool Bullet::OnHit() {
+	if (pierce_ > 0) {
+		pierce_--;
+		return false;
+	}
+	active_ = false;
+	return true;
 }
 
 void Bullet::Update() {
