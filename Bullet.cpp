@@ -1,4 +1,5 @@
 #include "Bullet.h"
+#include "TexturedCube.h"
 #include "worldTransformUpdate.h"
 
 using namespace KamataEngine;
@@ -43,6 +44,11 @@ void Bullet::Update() {
 
 void Bullet::Draw(const Camera& camera) {
 	if (active_) {
-		model_->Draw(worldTransform_, camera);
+		// model_->Draw(worldTransform_, camera); // 旧：モデルのまま
+		if (hasTexture_) {
+			TexturedCube::Draw(worldTransform_, camera, texture_);
+		} else {
+			model_->Draw(worldTransform_, camera);
+		}
 	}
 }

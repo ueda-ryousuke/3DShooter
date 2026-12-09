@@ -15,6 +15,8 @@ public:
 	void Add(const KamataEngine::Vector3& position, int value, bool critical);
 	void Update();
 	void Draw(const KamataEngine::Camera& camera);
+	// 数字の画像（通常・クリティカル）。設定しなければモデルのまま
+	void SetTextures(uint32_t normal, uint32_t critical);
 
 private:
 	struct Text {
@@ -24,10 +26,14 @@ private:
 		int digitCount = 0;
 		int digits[kMaxDigits] = {};
 		float size = 1.0f;
+		bool critical = false;
 		KamataEngine::Vector3 position{};
 		KamataEngine::WorldTransform segments[kMaxDigits][kSegments];
 	};
 
 	KamataEngine::Model* model_ = nullptr; // 所有しない
 	std::array<Text, kMax> texts_;
+	bool hasTextures_ = false;
+	uint32_t normalTexture_ = 0;
+	uint32_t criticalTexture_ = 0;
 };

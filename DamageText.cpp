@@ -1,4 +1,5 @@
 #include "DamageText.h"
+#include "TexturedCube.h"
 #include "worldTransformUpdate.h"
 #include <cstdlib>
 
@@ -40,6 +41,12 @@ void DamageText::Initialize(Model* model) {
 	}
 }
 
+void DamageText::SetTextures(uint32_t normal, uint32_t critical) {
+	normalTexture_ = normal;
+	criticalTexture_ = critical;
+	hasTextures_ = true;
+}
+
 void DamageText::Reset() {
 	for (Text& t : texts_) {
 		t.active = false;
@@ -66,6 +73,7 @@ void DamageText::Add(const Vector3& position, int value, bool critical) {
 		}
 		t.digitCount = count;
 		t.size = critical ? 1.7f : 1.0f;
+		t.critical = critical;
 		// 少し散らして、同じ場所に重なり続けないようにする
 		t.position = {position.x + ((rand() % 100) / 100.0f - 0.5f) * 1.2f, 3.0f, position.z + 0.8f};
 		t.life = kLifeFrames;
@@ -122,7 +130,12 @@ void DamageText::Draw(const Camera& camera) {
 			int mask = kDigitMask[t.digits[d]];
 			for (int i = 0; i < kSegments; i++) {
 				if (mask & (1 << i)) {
-					model_->Draw(t.segments[d][i], camera);
+					// model_->Draw(t.segments[d][i], camera); // 旧：モデルのまま（木箱の模様だった）
+					if (hasTextures_) {
+						TexturedCube::Draw(t.segments[d][i], camera, t.critical ? criticalTexture_ : normalTexture_);
+					} else {
+						model_->Draw(t.segments[d][i], camera);
+					}
 				}
 			}
 		}

@@ -178,24 +178,40 @@ xcopy "$(ProjectDir)..\External\KamataEngine\shaders" "$(ProjectDir)Resources\En
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Boss.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="DamageText.cpp" />
+    <ClCompile Include="Effect.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="Item.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Matri4x4.cpp" />
+    <ClCompile Include="NumberDisplay.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="SkillSelect.cpp" />
+    <ClCompile Include="TexturedCube.cpp" />
+    <ClCompile Include="Weapons.cpp" />
     <ClCompile Include="worldTransformUpdate.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Boss.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="DamageText.h" />
+    <ClInclude Include="Effect.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Field.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="Item.h" />
     <ClInclude Include="Matri4x4.h" />
+    <ClInclude Include="NumberDisplay.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Screen.h" />
+    <ClInclude Include="Skill.h" />
+    <ClInclude Include="SkillSelect.h" />
+    <ClInclude Include="TexturedCube.h" />
     <ClInclude Include="Vector3.h" />
+    <ClInclude Include="Weapons.h" />
     <ClInclude Include="worldTransformUpdate.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

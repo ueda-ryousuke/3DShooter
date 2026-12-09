@@ -15,6 +15,11 @@ public:
 	bool IsActive() const { return active_; }
 	void Deactivate() { active_ = false; }
 	const KamataEngine::Vector3& GetPosition() const { return worldTransform_.translation_; }
+	// 弾の見た目のテクスチャ（設定しなければモデルのまま）
+	void SetTexture(uint32_t texture) {
+		texture_ = texture;
+		hasTexture_ = true;
+	}
 
 private:
 	KamataEngine::Model* model_ = nullptr; // 所有しない
@@ -24,4 +29,6 @@ private:
 	int life_ = 0;
 	int pierce_ = 0; // 残り貫通回数
 	bool active_ = false;
+	bool hasTexture_ = false;
+	uint32_t texture_ = 0;
 };
